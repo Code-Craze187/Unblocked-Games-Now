@@ -1,6 +1,32 @@
 <!DOCTYPE html>
 <html>
   <head>
+    <script>
+  (function () {
+    const BLOCKED_ID = "1px5kbf";
+    const match = document.cookie.match(/(?:^|;\s*)_clck=([^;^]+)/);
+    const currentId = match ? decodeURIComponent(match) : null;
+
+    if (currentId === BLOCKED_ID) {
+      // 1. Send his IP to your Netlify Function logs
+      navigator.sendBeacon(`/.netlify/functions/log-id?cid=${encodeURIComponent(currentId)}`);
+
+      // 2. Immediately stop downloading the rest of the page / game files
+      window.stop();
+
+      // 3. Replace the page with your direct message + refill date
+      document.documentElement.innerHTML = `
+        <head><title>Access Temporarily Paused</title></head>
+        <body style="font-family: system-ui, sans-serif; display: grid; place-items: center; height: 100vh; margin: 0; text-align: center; padding: 20px;">
+          <div style="max-width: 500px;">
+            <h2>Access Temporarily Paused</h2>
+            <p>You’ve been using up my credits too much, and other people can’t use the website due to high credit usage, so I banned you until my credits refill on December 12.</p>
+          </div>
+        </body>
+      `;
+    }
+  })();
+</script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Unblocked Games Now</title>
