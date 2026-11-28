@@ -1,0 +1,23 @@
+{
+  "extends": "@tsconfig/strictest/tsconfig.json",
+  "compilerOptions": {
+    "allowArbitraryExtensions": true,
+    "allowImportingTsExtensions": true,
+    "allowSyntheticDefaultImports": true,
+    "forceConsistentCasingInFileNames": true,
+    "lib": ["ES2024"],
+    "libReplacement": true,
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "noEmit": true,
+    "target": "ES2024",
+    "types": ["@total-typescript/ts-reset", "node"],
+    "verbatimModuleSyntax": true
+  },
+  "include": [
+    "commitlint.config.ts",
+    "eslint.config.mts",
+    "scripts/**/*.ts",
+    "vitest.config.ts"
+  ]
+}
